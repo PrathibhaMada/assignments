@@ -1,62 +1,88 @@
-//special loop statements
+// Special Loop Statements
 
-//for...of loop
-//for...in loop
-//do ..while loop
+//1. for...of loop
+//2. for...in loop
+//3. do..while loop
 
-//for...of loop==>A for of loop will help us to iterate
-// each and every value of an Array
-//Array of fruits
-let fruits:string[]=["Apple","Banana","Orange"];
-for(let i=0;i<fruits.length;i++)
-{
-    console.log(fruits[i]);
-}
+//1. for...of loop => A for..of loop will help us to iterate over each and every value of an array. 
+//2. for...in loop => A for-in loop will help us to iterate over each and every value from the object.
 
-//for of loop
-//syntax:
+//Array of fruits 
+let fruits: string[] = ["Apple", "Banana", "Orange"];
 
-//for(let value of Array){
-//console.log(value);
-//}
-for(let fruit of fruits){
+//normal for loop
+// for(let i=0; i<fruits.length;i++){
+//     console.log(fruits[i]);
+// }
+
+//for..of loop
+
+//syntax :
+
+//for(let value of array){
+//    //console.log(value);
+// }
+
+for (let fruit of fruits) {
     console.log(fruit);
 }
 
-//for in loop
-interface empInfo{
-    "id":number,
-    "name":string,
-    "visa":boolean,
-    "address":{
-        "city":string,
-        "zip":number
+
+//for..in loop
+//syntax :
+
+//for(let key in object){
+//    //console.log(key);
+// }
+
+
+
+interface empInfo {
+    "id": number,
+    "name": string,
+    "visa": boolean,
+    "address": {
+        "city": string,
+        "zip": number
     }
 }
 
-let empData:empInfo={
-"id":1234,
-"name":"Bharath",
-"visa":false,
-"address":{
-"city":"Hyd",
-"zip":500081
-}
+let empData: empInfo = {
+    "id": 1234,
+    "name": "Bharath",
+    "visa": false,
+    "address": {
+        "city": "Hyd",
+        "zip": 500081
+    }
 }
 
-for(let key in empData)
-{
+//for..in loop
+
+for (let key in empData) {
     console.log(key);
     console.log(empData[key as keyof empInfo]);
 }
-let i:number=0;
+
+
+//do..while loop
+//syntax :
+
+//do {
+//    //console.log(value);
+//} while(condition);
+
+
+let i: number = 0;
+
 //while loop
-while(i>0){
-    console.log(i);
-i++;}
+// while(i>0){
+//     console.log(i);
+//     i++;
+// }
 
 //do-while loop
-do{
+do {
     console.log(i);
     i++;
-}while(i>0)
+} while (i > 0);

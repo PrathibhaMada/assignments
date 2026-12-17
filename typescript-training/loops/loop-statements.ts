@@ -1,38 +1,60 @@
-//loop
-//execute the set of statements repeatedly
-let name:string="Vedanth";
-//Before loops
-console.log("Vedanth");
-console.log("Vedanth");
-console.log("Vedanth");
-console.log("Vedanth");
-console.log("Vedanth");
+//Loop Statements
 
-//After loops
-//there are mainly 2 types of loop statements avilable
-//for loop==> when we know total number of iterations to be executed before itself
-//while loop==> when we dont know the total number of iterations to be executed before
-//Syntax:
-//for(condition to start;condition to end;interval){
-//statements
-//}
- for(let i=10;i>=1;i--)
- {
-    console.log(`${i}.Vedanth`);
- }
- //While Loop:
- //while(condition to enter)
- //{
-//statements
- //}
- let j:number=1;
- let pageLoaded:boolean=false;
- while(j>0){
-    if(pageLoaded||j>10){
-        break;//Break the loop if page is loaded or j exceeds 10
+//Loop statements mean: loop the statements or execute the same set of statements multiple times. 
+
+
+let name :string = "Srikanth";
+
+//Before Loops
+// console.log(name);
+// console.log(name);
+// console.log(name);
+// console.log(name);
+// console.log(name);
+// console.log(name);
+// console.log(name);
+// console.log(name);
+// console.log(name);
+// console.log(name);
+
+//After loop statements
+
+// (loop-condition){
+//     //statements
+// }
+
+//There are mainly two different types of loop statements available. 
+
+//1. for loop => When we know the total number of iterations to be executed before itself 
+//2. while loop => When we don't know the total number of iterations to be executed before 
+
+//1. for loop => When we know the total number of iterations to be executed before itself 
+
+// Syntax : 
+// for(condtion-to-start; condition-to-end; interval){
+//     //statements
+// }
+
+for(let i=1; i<=10; i++){
+    console.log(name);
+}
+
+//2. while loop
+
+// Syntax :
+// while(condition-to-start){
+//     //statements
+// }
+
+let j:number = 1;
+let pageLoaded :boolean = false;
+
+while(j>0){
+
+    if(pageLoaded || j >10){
+        break; //Break is called a jumping statement, and it is going to break the entire loop once it is executed. 
     }
-    //break is called jumping statement,it is going to break entire loop once it is executed
 
     console.log("Refresh the Page");
     j++;
- }
+}

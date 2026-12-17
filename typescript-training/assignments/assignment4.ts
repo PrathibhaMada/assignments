@@ -1,45 +1,50 @@
-const transactions:number[]=[5000,-2000,3000,-15000,-200,-300,4000,-3000];//created number array and store the values
-let creditCount:number=0;
-let debitCount:number=0;
-let creditedAmount:number=0;
-let debitedAmount:number=0;
-let suspiciousTransactions:number=0;
+        // Array of transactions: positive values represent credits, negative values represent debits
+        const transactions: number[] = [50000, -2000, 3000, -15000, -200, -300, 4000, -3000];
 
-//iterate through each transactions in array
-for(const amount of transactions)
-{
-if(amount>0)
-{//credit transaction
-    creditCount++;
-    creditedAmount+=amount;
+        // Variables to store the count and amount of credits and debits
+        let totalCredits: number = 0;
+        let totalDebits: number = 0;
+        let totalCreditAmount: number = 0;
+        let totalDebitAmount: number = 0;
+        let suspiciousTransactions: number = 0;
 
-    //check for suspeciously large credit transactions
-if(amount>10000)
-   
-{
-    console.log(`suspecious credit transactionwith amount:${amount}`);
-    suspiciousTransactions++;
-}
-}
-else{//debit transactions
-debitCount++;
-debitedAmount-=amount;// convert to positive
-////check for suspeciously large credit transactions
-if(amount<-10000)
-{
-    console.log(`suspecious debit transaction with Amount:${amount}`);
-    suspiciousTransactions++;
-}
-}
-}
-//final balance
-const finalBalance:number=creditedAmount-debitedAmount;
+        // Iterate through each transaction in the array
+        for (const amount of transactions) {
 
-//print summery
-console.log("------Transaction summery------");
-console.log("Total number of credit Transactions:",creditCount);
-console.log("Total number of debit Transactions:",debitCount);
-console.log("Total Amount Credited:",creditedAmount);
-console.log("Total Amount Debited:",debitedAmount);
-console.log("final remaining Amount in the account:",finalBalance);
-console.log("Total number of suspicious transactions",suspiciousTransactions);
+            if (amount > 0) {
+                // Credit transaction
+                totalCredits++;
+                totalCreditAmount += amount;
+
+                // Check for suspiciously large credit transaction
+                if (amount > 10000) {
+                    console.log(`Suspicious credit transaction with Amount: ${amount}`);
+                    suspiciousTransactions++;
+                }
+
+            } else {
+                // Debit transaction
+                totalDebits++;
+                totalDebitAmount -= amount; // convert to positive
+
+                // Check for suspiciously large debit transaction
+                if (amount < -10000) {
+                    console.log(`Suspicious debit transaction with Amount: ${amount}`);
+                    suspiciousTransactions++;
+                }
+            }
+        }
+
+        // Final balance
+        const finalBalance: number = totalCreditAmount - totalDebitAmount;
+
+        // Print summary
+        console.log("----- Transaction Summary -----");
+        console.log("Total number of credit transactions:", totalCredits);
+        console.log("Total number of debit transactions:", totalDebits);
+        console.log("Total amount credited:", totalCreditAmount);
+        console.log("Total amount debited:", totalDebitAmount);
+        console.log("Final remaining amount in the account:", finalBalance);
+        console.log("Total number of suspicious transactions:", suspiciousTransactions);
+
+     

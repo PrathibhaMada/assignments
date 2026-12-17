@@ -1,183 +1,207 @@
-// Syntax to store data:
+//Syntax to store data :
 
-//Declaration Variable:Data type=Data;
+//Declaration  Variable : Datatype = Data ;
 
-//typescript ,there are two different catogories of data types
+//In TypeScript, also, there are two different categories of data types. 
 
-//1.Primitive datatypes
-//2.non-primitive datatypes
+//1. Primitive data types 
+//2. Non-primitive data types 
 
-/***************************************
- ********Primitive Data Types***********
- ************************************* */
 
- //Number:
- //The datatype that can store numbers with decimal or without decimals is called number datatype.
- //Numbers must be stored without any quotations.
- let num1:number=10;
- let num2:number=10.5;// decimal numbers
- console.log("Number Data type\n");
- console.log(num1);
- console.log(typeof num1);
- console.log(num2);
- console.log(typeof num2);
-//String:
-//The data type that can store collection of charecters or text values
-//string values must be stored with in quotations:either single quotes,double quotes, or backticks.
 
-let firstName:string="Bharath";
-let lastName:string="Reddy";
+/*******************************************
+ ********* Primitive data types **********
+ *******************************************/
 
-console.log("String Data type\n");
+//number => The data type that can store numbers with decimals or without decimals is called the number data type. 
+//Numbers must be stored without any quotations. 
+let num1: number = 10;
+let num2: number = 10.5; //decimal number
+
+// num1 ="Bharath Reddy";
+
+console.log(num1);
+console.log(typeof num1);
+console.log(num2);
+console.log(typeof num2);
+
+
+//string => The data type that can store a collection of characters or text values 
+//String values must be stored with quotations: either single quotes, double quotes, or backticks. 
+
+let firstName: string = "Sarath";
+let lastName: string = 'Yadav';
+
 console.log(firstName);
 console.log(typeof firstName);
 console.log(lastName);
 console.log(typeof lastName);
 
-//Backticks will be used to store the dynamic String
+//Backticks will be used to store the dynamic string. 
 
 //normal string concatenation
-console.log("Employee First name is " + firstName + ",and Last Name is "+ lastName);
-//dynamic string using backticks
-console.log(`Employee First Name is ${firstName},and Last Name is ${lastName}`);
+console.log("Employee first name is " + firstName + ", and last name is " + lastName);
 
-//boolean datatype represents the result of a condition in the form of true or false
-let result:boolean=10>5;
+//dynamic string using backticks
+console.log(`Employee first name is ${firstName}, and last name is ${lastName}`);
+
+
+//boolean => Boolean data type represents the result of a condition in the form of true or false. 
+let result: boolean = 10 > 5;
 console.log(result);
 console.log(typeof result);
 
-//undefined represents a variable that has been declared but not assigned to any value Yet.
-let empAge:undefined;
+//undefined => `undefined` represents a variable that has been declared but not assigned to any value yet. 
+let empAge: undefined;
 console.log(empAge);
-//null represents a variable that has been declared and assigned to a null value intentionally
-let empSalary:null=null;
+
+//null => `null` represents a variable that has been declared and assigned to a `null` value intentionally. 
+let empSalary: null = null;
 console.log(empSalary);
 
-//union(|):Represents more than one datatype within the same variable
-let address:string|number|Boolean;
 
-address="hyderabad";
-address=500082;
-address=true;
+//union (|) : Represents more than one data type within the same variable. 
+let address: string | number | boolean;
 
-//Any
-//any represents that any datatype allowed, basically we are removing typesafety from typescript
-let empAddress:any;
+address = "hyderabad";
+address = 500081;
+address = true;
 
-empAddress="hyderabad";
-empAddress=500082;
-empAddress=true;
 
-/****************************************************************
- * ****Non-primitive Datatype************************************
- ****************************************************************/
-//object: object datatype represents collection of key-value pairs stored together
-// An object can hold different types of data together at one place
+//any : `any` represents that any data type is allowed. Basically, we are removing the type safety from TypeScript. 
 
-interface empInfo{
-    "id":number,
-    "name":string,
-    "visa":boolean,
-    "address":{
-        "city":string,
-        "zip":number
+let empAddress: any;
+
+empAddress = "hyderabad";
+empAddress = 500081;
+empAddress = true;
+
+
+/*******************************************
+ ********* Non-Primitive data types ********
+ *******************************************/
+
+//object => Object data type represents a collection of key-value pairs stored together. 
+//An object can hold different types of data together at one place. 
+
+interface empInfo {
+    "id": number,
+    "name": string,
+    "visa": boolean,
+    "address": {
+        "city": string,
+        "zip": number
     }
 }
 
-let empData:empInfo={
-"id":1234,
-"name":"Bharath",
-"visa":false,
-"address":{
-"city":"Hyd",
-"zip":500081
-}
+let empData: empInfo = {
+    "id": 1234,
+    "name": "Bharath",
+    "visa": false,
+    "address": {
+        "city": "Hyd",
+        "zip": 500081
+    }
 }
 
 console.log(empData);
+
 console.log(empData.name);
 console.log(empData.address.city);
 
 console.log(empData["name"]);
 console.log(empData["address"]["city"]);
 
-//Array data type can be represent a collection of values stored together
+//Array => Array data type can represent a collection of values stored together. 
 
-let fruits:string[]=["Apple","Banana","Orange"];
-let prices:number[]=[100,200,150];
-let fruitsAndPrices:(string | number)[]=["Apple",100,"Banana",200,"Orange",150];
+let fruits: string[] = ["Apple", "Banana", "Orange"];
+let prices: number[] = [100, 200, 150];
+let fruitsAndPrices: (string | number)[] = ["Apple", 100, "Banana", 200, "Orange", 150];
 
 console.log(fruitsAndPrices[2]);
 console.log(fruitsAndPrices[3]);
 
-//tuple: tuple is an ordered array
+//Tuple => A tuple is an ordered array. 
 
-//normal array
-let empArray:(string|number|boolean)[]=["Bharath",1234,true];
-//tuple Array
-let empTuple:[string,number,boolean]=["Bharath",1234,true];
+//Problem Statement : I want to store employee name, employee ID, and visa status within the array. 
 
-//function:
-//function is nothing but block of code or a collection of statements written together to complete a specific task.
+//Normal Array
+let empArray: (string | number | boolean)[] = [1234, "Bharath", true];
 
-//Identify the duplicate code and seperate same from actual program
-//copy the duplicate code and add it inside the block or curly braces
-//update unique name along with the keyword function to each and every block.
+//tuple
+let empTuple: [string, number, boolean] = ["Bharath", 1234, true];
 
-function launchBrowserAndLogin(browser:string):void //void represents no data return
-{
-    console.log(`launch the ${browser} Browser`);
-    console.log("Enter the URL :http://www.uat.icici.com/");
-    console.log("Enter the Username as 'Bharath'and Password as'Bharath@123' ");
+
+//Function => A function is nothing but a block of code or a collection of statements written together to complete a specific task. 
+
+
+//1. Identify the duplicate code and separate the same from the actual program. 
+//2. Copy the duplicate code and add it inside the block or curly braces. 
+//3. Update unique name along with the keyword function to each and every block. 
+
+
+
+function launchBrowserAndLogin(browser: string): void { //void represents no data returned / I don't want to store any data in this function variable. 
+    console.log(`Launch the ${browser} Browser`);
+    console.log("Enter the URL: https://www.uat.icici.com/");
+    console.log("Enter the username as 'Bharath' and password as 'Bharath@123'");
     console.log("Click on the login button");
-
 }
 
-function logoutAndCloseBrowser():void
-{
-    console.log("logout fron the application");
-    console.log("close the browser");
-
-}
-
-function getAccountBalance():number
-{
-    console.log("Navigate to the Account Balance page");
-    let accountBalance:number=100000;
+function loginAndGetBalance(browser: string, url: string, username: string, password: string): number {
+    console.log(`Launch the ${browser} Browser`);
+    console.log(`Enter the URL: ${url}`);
+    console.log(`Enter the username as '${username}' and password as '${password}'`);
+    console.log("Click on the login button");
+    console.log("Navigate to the account balance page");
+    let accountBalance: number = 100000; //local variable    
     return accountBalance;
 }
-function getAccountInfo():(string|number)[]
-{
-     console.log("Navigate to the Account Info page");
-     let accountInfo:(string|number)[]=["Bharath","savings",100000];
-     return accountInfo;
+
+function logoutAndCloseBrowser(): void {
+    console.log("Logout from the application");
+    console.log("Close the browser");
 }
 
-//calling functions
-launchBrowserAndLogin("chrome");
+function getAccountBalance(): number {
+    console.log("Navigate to the account balance page");
+    let accountBalance: number = 100000; //local variable    
+    return accountBalance;
+}
 
-console.log(getAccountBalance());
-//let balance:number=getAccountBalance();
-console.log(getAccountInfo());
+function getAccountInfo(): (string | number)[] {
+    console.log("Navigate to the account balance page");
+    let accountInfo: (string | number)[] = ["Bharath", "Savings", 100000]; //local variable
+    return accountInfo; //return is jumping statement (Whenever the compiler executes the `return` keyword, that is going to be the last line of execution. After that, it is not at all going to execute any more lines. )
+}
+
+
+//Calling functions 
+launchBrowserAndLogin("Chrome");
+let balance = loginAndGetBalance("Chrome", "https://www.uat.icici.com/", "Bharath", "Bharath@123");
+console.log(`Account Balance: ${balance}`);
 logoutAndCloseBrowser();
 
-//ES6 Data Types(set,Map,Date)
-//Set represents collection of unique values
-//Map represents collection of key,value pairs
-//Date represents a specific point of time
+//ES6 Datatypes (Set, Map, Date)
 
-let empIds:Set<number>=new Set();
+//Set =>  Set represents a collection of unique values. 
+//Map =>  Map represents a collection of key-value pairs. 
+//Date => Date represents a specific point in time. 
+
+//Set =>  Set represents a collection of unique values. 
+let empIds: Set<number> = new Set();
 empIds.add(1234);
 empIds.add(1235);
 empIds.add(1236);
-empIds.add(1237);
+empIds.add(1234);
 
 console.log(empIds);
 
-//Map represents collection of key value pairs
-let empDataMap:Map<string,number|string|boolean>=new Map();
+//Map =>  Map represents a collection of key-value pairs. 
 
-empDataMap.set("id",1234);
-empDataMap.set("name","Bharath");
-empDataMap.set("visa",true);
+let empDataMap: Map<string, number | string | boolean> = new Map();
+empDataMap.set("id", 1234);
+empDataMap.set("name", "Bharath");
+empDataMap.set("visa", false);
+
 console.log(empDataMap);

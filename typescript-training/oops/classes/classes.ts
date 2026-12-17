@@ -16,3 +16,12 @@ class Employee
         return empProject; 
     }
 }
+
+//Access data from class    
+
+//Object : new instance of the class or new copy of the clas
+
+let obj=new Employee();//object
+
+console.log(obj.empId);
+console.log(obj.employeeProject());
