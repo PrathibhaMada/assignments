@@ -20,11 +20,11 @@ for(let i:number=0;i<prices.length-1;i++)//outer loop:pick each day as potential
      {
         //Update maxProfit with new higher profit  
         maxProfit=profit;
+        
+        //update buyDay and sellDay(convert to 1 based index)
+       buyDay= i+1;
+       sellDay= j+1;
      }
-
-     //update buyDay and sellDay(convert to 1 based index)
-     buyDay=i + 1;
-     sellDay=j + 1;
 
    }
 }
